@@ -1,0 +1,16 @@
+Copyright (C) 2026 Hello666cpu
+
+This repository is licensed under the GNU Affero General Public License,
+version 3 (AGPL-3.0).
+
+The LICENSE file contains the verbatim, unmodified text of the GNU Affero
+General Public License v3 as published by the Free Software Foundation. It
+is intentionally left unedited, because the license document itself states
+that "changing it is not allowed".
+
+Per the appendix "How to Apply These Terms to Your New Programs" at the end
+of the AGPL-3.0 text, the copyright notice for a covered work belongs with
+the work (ideally in each source file header), not inside the license text.
+This file records that notice for the repository as a whole.
+
+SPDX-License-Identifier: AGPL-3.0-only
