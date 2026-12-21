@@ -26,7 +26,7 @@ For **research, entertainment, and learning only**. Outputs are stylized text me
 ## Status
 
 <!-- STATUS -->
-Adapter weights are not uploaded yet. They will be attached to the **v1.0 Release** as `lyric-lora-weights.zip` once the LoRA training run finishes; `adapter_model.safetensors` + `adapter_config.json` are the only files in that archive.
+Adapter weights are available in the **v1.0 Release**: download `lyric-lora-weights.zip` and extract to `./adapter` (`adapter_model.safetensors` + `adapter_config.json` are the only files in that archive).
 <!-- /STATUS -->
 
 ## What you need
