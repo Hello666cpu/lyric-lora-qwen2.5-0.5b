@@ -17,7 +17,7 @@ tags:
 
 A LoRA fine-tune of Qwen2.5-0.5B-Instruct that rewrites one line of everyday complaint into 1–3 lines of pop-lyric-styled Chinese — borrowing the cadence and phrasing of familiar Mandarin lyrics, swapping in the keywords of the complaint, and adding a punchline when needed.
 
-[Chinese README](./README_zh_CN.md)
+[简体中文](./README_zh_CN.md)
 
 ## Intended Use
 
