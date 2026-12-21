@@ -26,7 +26,7 @@ tags:
 ## 状态
 
 <!-- STATUS -->
-适配器权重尚未上传。训练跑完后会挂到 **v1.0 Release**（`lyric-lora-weights.zip`，解压后只有 `adapter_model.safetensors` + `adapter_config.json`）。
+适配器权重已发布到 **v1.0 Release**：下载 `lyric-lora-weights.zip` 解压到 `./adapter`（其中只有 `adapter_model.safetensors` + `adapter_config.json`）。
 <!-- /STATUS -->
 
 ## 你需要什么
