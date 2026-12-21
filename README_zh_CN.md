@@ -43,19 +43,16 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 from peft import PeftModel
 
 base = "Qwen/Qwen2.5-0.5B-Instruct"                      # 基座模型（固定）
+lora = "Hello666cpu/lyric-lora-qwen2.5-0.5b"             # 训练好的 LoRA 模型名
 tok = AutoTokenizer.from_pretrained(base)
 model = AutoModelForCausalLM.from_pretrained(base, device_map="auto")
 # 权重在 GitHub Release：下载 lyric-lora-weights.zip 解压到本地 ./adapter
 model = PeftModel.from_pretrained(model, "./adapter")
 
-SYSTEM = ("你是歌词化改写器：把用户的一句日常吐槽改写成1~3句像流行歌词的句子，"
-          "化用真实中文歌词的句式与旋律感，该改的改、该补的补，只输出歌词本身。")
-
-msgs = [{"role": "system", "content": SYSTEM},
-        {"role": "user", "content": "服务器怎么又红了？"}]
-ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt").to(model.device)
-out = model.generate(ids, max_new_tokens=60, do_sample=True, temperature=0.85, top_p=0.9)
-print(tok.decode(out[0][ids.shape[1]:], skip_special_tokens=True).strip())
+msg = "<|im_start|>user\n服务器怎么又红了？<|im_end|>\n<|im_start|>assistant\n"
+enc = tok(msg, return_tensors="pt").to(model.device)
+out = model.generate(**enc, max_new_tokens=60, do_sample=True, temperature=0.85)
+print(tok.decode(out[0][enc["input_ids"].shape[1]:], skip_special_tokens=True))
 ```
 
 ## 示例输出（目标风格）
@@ -73,6 +70,7 @@ print(tok.decode(out[0][ids.shape[1]:], skip_special_tokens=True).strip())
 - 语料：手写「吐槽 → 歌词化改写」训练对；底层参考歌词库来自本地薛之谦歌词集（不随仓库分发）
 - 可选扩量：歌词行检索 + LLM 改写 + 规则过滤
 - 3 轮训练，cosine 学习率，单卡 bf16
+- 提示格式：单轮 user，**无 system prompt**（`<|im_start|>user\n...<|im_end|>\n<|im_start|>assistant\n`）
 
 ## 许可与署名
 
