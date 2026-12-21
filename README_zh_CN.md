@@ -71,7 +71,7 @@ print(tok.decode(out[0][enc["input_ids"].shape[1]:], skip_special_tokens=True))
 - 基座：`Qwen/Qwen2.5-0.5B-Instruct`（LoRA r=16, alpha=32, 目标模块 q/k/v/o/gate/up/down proj）
 - 语料：手写「吐槽 → 歌词化改写」训练对；底层参考歌词库来自本地薛之谦歌词集（不随仓库分发）
 - 可选扩量：歌词行检索 + LLM 改写 + 规则过滤
-- 3 轮训练，cosine 学习率，单卡 bf16
+- 72 条数据训练 40 轮（小数据、接近背熟），cosine 学习率 2e-4，单卡 bf16
 - 提示格式：单轮 user，**无 system prompt**（`<|im_start|>user\n...<|im_end|>\n<|im_start|>assistant\n`）
 
 ## 许可与署名
