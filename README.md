@@ -13,11 +13,11 @@ tags:
 - qwen2.5
 ---
 
-# Lyric Rewrite LoRA (歌词化改写)
+# Lyric Rewrite LoRA
 
 A LoRA fine-tune of Qwen2.5-0.5B-Instruct that rewrites one line of everyday complaint into 1–3 lines of pop-lyric-styled Chinese — borrowing the cadence and phrasing of familiar Mandarin lyrics, swapping in the keywords of the complaint, and adding a punchline when needed.
 
-[简体中文](./README_zh_CN.md)
+[Chinese README](./README_zh_CN.md)
 
 ## Intended Use
 
@@ -49,20 +49,15 @@ model = AutoModelForCausalLM.from_pretrained(base, device_map="auto")
 # Weights are on GitHub Release: download lyric-lora-weights.zip and extract to ./adapter
 model = PeftModel.from_pretrained(model, "./adapter")
 
-msg = "<|im_start|>user\n服务器怎么又红了？<|im_end|>\n<|im_start|>assistant\n"
+msg = "<|im_start|>user\n<complaint><|im_end|>\n<|im_start|>assistant\n"  # replace <complaint> with a Chinese complaint
 enc = tok(msg, return_tensors="pt").to(model.device)
 out = model.generate(**enc, max_new_tokens=60, do_sample=True, temperature=0.85)
 print(tok.decode(out[0][enc["input_ids"].shape[1]:], skip_special_tokens=True))
 ```
 
-## Example outputs (target style)
+## Example outputs
 
-| Input complaint | Output |
-|---|---|
-| 今天下雨好烦，在公交车上差点吐了 | 天青色等烟雨，而我在等公交；明知这是一场意外，你降落得太突然！ |
-| 服务器怎么又红了？ | 我听见了雷声，像是你离开的声音，服务器退到了绝境，该配合你演出的我演视而不见！ |
-| 改bug改到怀疑人生 | 简单点，改bug的方式简单点；递进的情绪请省略！ |
-| 又加班到末班车都快没了 | 末班车像风一样，吹完它就走；加班的人，只能在站台独自等候！ |
+Inputs and outputs are in Chinese; see [README_zh_CN.md](./README_zh_CN.md) for sample pairs.
 
 ## Training
 
