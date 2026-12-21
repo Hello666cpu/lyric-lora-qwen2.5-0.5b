@@ -66,7 +66,7 @@ Inputs and outputs are in Chinese; see [README_zh_CN.md](./README_zh_CN.md) for 
 - Base: `Qwen/Qwen2.5-0.5B-Instruct` (LoRA r=16, alpha=32, target modules q/k/v/o/gate/up/down proj)
 - Data: hand-written (complaint → lyric-styled rewrite) pairs, built on a reference lyric-line bank parsed from a local Xue Zhiqian lyric collection (not redistributed here)
 - Optional data expansion: lyric-line retrieval + LLM rewriting with rule filters
-- 3 epochs, cosine LR, bf16 on a single GPU
+- 40 epochs on the 72-pair set (small-data, near-memorization), cosine LR 2e-4, bf16 on a single GPU
 - Prompt format: single user turn, **no system prompt** (`<|im_start|>user\n...<|im_end|>\n<|im_start|>assistant\n`)
 
 ## License & Attribution
