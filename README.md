@@ -23,10 +23,12 @@ A LoRA fine-tune of Qwen2.5-0.5B-Instruct that rewrites one line of everyday com
 
 For **research, entertainment, and learning only**. Outputs are stylized text meant to be funny; quoted or adapted lyric fragments remain the property of their original authors.
 
+> **Notice**: outputs are AI-generated content. When deploying or redistributing generated content, comply with applicable AI-content labelling rules and mark it as AI-generated.
+
 ## Status
 
 <!-- STATUS -->
-Adapter weights are available in the **v1.0 Release**: download `lyric-lora-weights.zip` and extract to `./adapter` (`adapter_model.safetensors` + `adapter_config.json` are the only files in that archive).
+Adapter weights are available in the **v1.1 Release**: download `lyric-lora-weights.zip` and extract to `./adapter` (`adapter_model.safetensors` + `adapter_config.json` are the only files in that archive).
 <!-- /STATUS -->
 
 ## What you need
@@ -34,7 +36,7 @@ Adapter weights are available in the **v1.0 Release**: download `lyric-lora-weig
 This repo is a **LoRA adapter**, not a standalone model. Two components are required at runtime:
 
 1. **Base model** — `Qwen/Qwen2.5-0.5B-Instruct` (~1 GB, download from Hugging Face / ModelScope)
-2. **This adapter** — `adapter_model.safetensors` (from the v1.0 Release)
+2. **This adapter** — `adapter_model.safetensors` (from the v1.1 Release)
 
 The adapter alone cannot generate text; it must be attached to the base model. To get a **single-file standalone model**, merge the adapter into the base with `model.merge_and_unload()` and save — the result is a normal ~1 GB model that needs no peft library.
 
@@ -64,9 +66,8 @@ Inputs and outputs are in Chinese; see [README_zh_CN.md](./README_zh_CN.md) for 
 ## Training
 
 - Base: `Qwen/Qwen2.5-0.5B-Instruct` (LoRA r=16, alpha=32, target modules q/k/v/o/gate/up/down proj)
-- Data: hand-written (complaint → lyric-styled rewrite) pairs, built on a reference lyric-line bank parsed from a local Xue Zhiqian lyric collection (not redistributed here)
-- Optional data expansion: lyric-line retrieval + LLM rewriting with rule filters
-- 40 epochs on the 72-pair set (small-data, near-memorization), cosine LR 2e-4, bf16 on a single GPU
+- Data: 594 pairs — 72 hand-written seeds + 522 synthesized pairs (lyric-line retrieval + LLM rewriting, rule-filtered); the reference lyric-line bank came from a local lyric reference collection (not redistributed here; this repo contains no lyric corpus)
+- 3 epochs, cosine LR 1e-4, bf16 on a single GPU
 - Prompt format: single user turn, **no system prompt** (`<|im_start|>user\n...<|im_end|>\n<|im_start|>assistant\n`)
 
 ## License & Attribution
@@ -83,4 +84,4 @@ AGPL-3.0 scope: if you distribute a modified version of this adapter, or provide
 
 - The training set is small; style quality scales with the amount of data added
 - 0.5B base: world knowledge of real lyrics is limited, so some outputs are improvised lines rather than exact adaptations
-- Lyric-based output may echo copyrighted lines; keep usage personal / non-commercial
+- Output may contain lyric-like phrasing similar to existing songs; rights remain with the original authors; this repo includes no lyric corpus and content will be removed upon a rights-holder request
